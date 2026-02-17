@@ -1,7 +1,5 @@
 *.o
-dmenu
-dmenu_run
-dmenu_path
+neumenu
 stest
 swc-client-protocol.h
 swc-protocol.c

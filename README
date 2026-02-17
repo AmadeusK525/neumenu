@@ -1,24 +1,25 @@
-dmenu - dynamic menu
-====================
-dmenu is an efficient dynamic menu for X.
+### neumenu - ein neues dynamic menu
+neumenu is an efficient dynamic menu for wayland (wld).  
+neumenu is a fork of Michael Forneys [dmenu](https://github.com/michaelforney/dmenu).
 
 
-Requirements
-------------
-In order to build dmenu you need the Xlib header files.
+### Requirements
+To build neumenu you need:
+- wayland-client
+- xkbcommon
+- wld
+- fontconfig
 
 
-Installation
-------------
-Edit config.mk to match your local setup (dmenu is installed into
+### Installation
+Edit config.mk to match your local setup (neumenu is installed into
 the /usr/local namespace by default).
 
-Afterwards enter the following command to build and install dmenu
-(if necessary as root):
+Afterwards enter the following command to build and install
+neumenu (if necessary as root):
+```sh
+make clean install
+```
 
-    make clean install
-
-
-Running dmenu
--------------
+### Running
 See the man page for details.

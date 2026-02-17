@@ -1,4 +1,4 @@
-# dmenu version
+# neumenu version
 VERSION = 4.6
 
 # paths
