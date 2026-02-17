@@ -1,7 +1,7 @@
 ### neumenu - ein neues dynamic menu
 neumenu is an efficient dynamic menu for wayland (wld).  
-neumenu is a fork of Michael Forneys [dmenu](https://github.com/michaelforney/dmenu).
-
+neumenu is a fork of Michael Forneys [dmenu](https://github.com/michaelforney/dmenu).  
+**Only works on [swc](https://git.sr.ht/~shrub900/neuswc)**
 
 ### Requirements
 To build neumenu you need:
