@@ -1,0 +1,11 @@
+*.o
+dmenu
+dmenu_run
+dmenu_path
+stest
+swc-client-protocol.h
+swc-protocol.c
+config.h
+*.swp
+*.swo
+
