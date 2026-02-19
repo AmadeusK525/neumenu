@@ -24,11 +24,11 @@ config.h:
 
 swc-protocol.c: $(SWCPROTO)
 	@echo GEN $@
-	@wayland-scanner code < $< > $@
+	@wayland-scanner code $(SWCPROTO) $@
 
 swc-client-protocol.h: $(SWCPROTO)
 	@echo GEN $@
-	@wayland-scanner client-header < $< > $@
+	@wayland-scanner client-header $(SWCPROTO) $@
 
 ${OBJ}: arg.h config.h config.mk drw.h swc-client-protocol.h
 
