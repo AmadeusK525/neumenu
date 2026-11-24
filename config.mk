@@ -4,7 +4,7 @@ VERSION = 4.6
 # paths
 PREFIX = /usr/local
 MANPREFIX = ${PREFIX}/share/man
-SWCPROTO = /usr/share/swc/swc.xml
+SWCPROTO = ${PREFIX}/share/swc/swc.xml
 
 # includes and libs
 PKG_CONFIG ?= pkg-config
