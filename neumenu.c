@@ -647,8 +647,10 @@ setup(void)
 
 	kbd = wl_seat_get_keyboard(seat);
 	wl_keyboard_add_listener(kbd, &kbdlistener, NULL);
-	datadev = wl_data_device_manager_get_data_device(datadevman, seat);
-	wl_data_device_add_listener(datadev, &datadevlistener, NULL);
+	if (datadevman) {
+		datadev = wl_data_device_manager_get_data_device(datadevman, seat);
+		wl_data_device_add_listener(datadev, &datadevlistener, NULL);
+	}
 
 	xkb.context = xkb_context_new(0);
 
