@@ -43,6 +43,7 @@ struct xkb {
 static void paste(void);
 
 static char text[BUFSIZ] = "";
+static int sw, sh;
 static int bh, mw, mh;
 static int inputw = 0, promptw;
 static int lrpad; /* sum of left and right padding */
@@ -54,6 +55,7 @@ static int mon = -1;
 
 static struct wl_display *dpy;
 static struct wl_compositor *compositor;
+static struct wl_output *output;
 static struct wl_keyboard *kbd;
 static struct wl_seat *seat;
 static struct wl_shell *shell;
@@ -501,13 +503,46 @@ run(void)
 		;
 }
 
+static void outgeometry(void *data, struct wl_output* wl_output,
+			int32_t x, int32_t y,
+			int32_t physical_width, int32_t physical_height,
+			int32_t subpixel, const char *make,
+			const char* model, int32_t transform) {
+}
+
+static void outmode(void *data, struct wl_output* wl_output,
+		    uint32_t flags, int32_t width, int32_t height,
+		    int32_t refresh) {
+	if (flags & WL_OUTPUT_MODE_CURRENT) {
+		sw = width;
+		sh = height;
+	}
+}
+
+static void outdone(void *data, struct wl_output *wl_output) {
+}
+
+static void outscale(void *data, struct wl_output *wl_output,
+		     int32_t factor) {
+}
+
+static const struct wl_output_listener outlistener = {
+	.geometry = outgeometry,
+	.mode = outmode,
+	.done = outdone,
+	.scale = outscale,
+};
+
 /* wayland event handlers */
 static void
 regglobal(void *d, struct wl_registry *r, uint32_t name, const char *interface, uint32_t version)
 {
 	if(strcmp(interface, "wl_compositor") == 0)
 		compositor = wl_registry_bind(r, name, &wl_compositor_interface, 1);
-	else if(strcmp(interface, "wl_shell") == 0)
+	else if(strcmp(interface, "wl_output") == 0) {
+		output = wl_registry_bind(r, name, &wl_output_interface, 1);
+		wl_output_add_listener(output, &outlistener, NULL);
+	} else if(strcmp(interface, "wl_shell") == 0)
 		shell = wl_registry_bind(r, name, &wl_shell_interface, 1);
 	else if(strcmp(interface, "wl_seat") == 0)
 		seat = wl_registry_bind(r, name, &wl_seat_interface, 1);
@@ -632,14 +667,6 @@ static const struct wl_data_device_listener datadevlistener = {
 };
 
 static void
-paneldocked(void *d, struct swc_panel *panel, uint32_t length)
-{
-	mw = length;
-}
-
-static const struct swc_panel_listener panellistener = { paneldocked };
-
-static void
 setup(void)
 {
 	if (!compositor || !seat || !panelman)
@@ -663,20 +690,19 @@ setup(void)
 	bh = drw->fonts->wld->height + 2;
 	lines = MAX(lines, 0);
 	mh = (lines + 1) * bh;
+	mw = sw;
+	promptw = (prompt && *prompt) ? TEXTW(prompt) - lrpad / 4 : 0;
+	inputw = MIN(inputw, mw/3);
 
 	/* create menu surface */
 	surface = wl_compositor_create_surface(compositor);
 
 	panel = swc_panel_manager_create_panel(panelman, surface);
-	swc_panel_add_listener(panel, &panellistener, NULL);
 	swc_panel_dock(panel, topbar ? SWC_PANEL_EDGE_TOP : SWC_PANEL_EDGE_BOTTOM, screen, 1);
 
-	wl_display_roundtrip(dpy);
 	if (!mw)
 		exit(1);
 
-	promptw = (prompt && *prompt) ? TEXTW(prompt) - lrpad / 4 : 0;
-	inputw = MIN(inputw, mw/3);
 	match();
 
 	drw_resize(drw, surface, mw, mh);
@@ -736,7 +762,8 @@ main(int argc, char *argv[])
 	if (!(reg = wl_display_get_registry(dpy)))
 		die("cannot get registry");
 	wl_registry_add_listener(reg, &reglistener, NULL);
-	wl_display_roundtrip(dpy);
+	wl_display_roundtrip(dpy); /* For global registry */
+	wl_display_roundtrip(dpy); /* For wl_output pass */
 	drw = drw_create(dpy);
 	if (!drw_fontset_create(drw, fonts, LENGTH(fonts)))
 		die("no fonts could be loaded.");
