@@ -571,8 +571,14 @@ kbdenter(void *data, struct wl_keyboard *kbd, uint32_t serial,
 
 static void
 kbdleave(void *d, struct wl_keyboard *kbd, uint32_t serial,
-         struct wl_surface *surface)
+         struct wl_surface *s)
 {
+	/* Losing keyboard focus means the menu can no longer receive input,
+	 * so dismiss it the same way Escape does. */
+	if (s == surface) {
+		cleanup();
+		exit(1);
+	}
 }
 
 /* kbdkey is defined above to reduce merge conflicts */
