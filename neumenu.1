@@ -3,7 +3,7 @@
 neumenu \- dynamic menu
 .SH SYNOPSIS
 .B neumenu
-.RB [ \-bfiv ]
+.RB [ \-bcfivP ]
 .RB [ \-l
 .IR lines ]
 .RB [ \-m
@@ -44,12 +44,18 @@ which lists programs in the user's $PATH and runs the result in their $SHELL.
 .B \-b
 neumenu appears at the bottom of the screen.
 .TP
+.B \-c
+neumenu appears centered on the screen.
+.TP
 .B \-f
 neumenu grabs the keyboard before reading stdin if not reading from a tty. This
 is faster, but will lock up X until stdin reaches end\-of\-file.
 .TP
 .B \-i
 neumenu matches menu items case insensitively.
+.TP
+.B \-P
+neumenu will not directly display the keyboard input, but instead replace it with asterisks. All data from stdin will be ignored.
 .TP
 .BI \-l " lines"
 neumenu lists items vertically, with the given number of lines.
